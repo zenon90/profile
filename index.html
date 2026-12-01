@@ -103,7 +103,6 @@
             line-height: 1.6;
         }
 
-        /* تصميم العداد الاحترافي الجديد */
         .countdown-card {
             text-align: center;
             border: 1px solid var(--purple-neon);
@@ -114,28 +113,24 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             direction: ltr;
             margin-top: 12px;
         }
 
-        .time-box {
-            background: rgba(123, 44, 191, 0.18);
-            border: 1px solid rgba(224, 170, 255, 0.45);
-            border-radius: 10px;
-            padding: 8px 12px;
-            min-width: 54px;
-            box-shadow: inset 0 0 12px rgba(199, 125, 255, 0.25), 0 0 10px rgba(157, 78, 221, 0.3);
-        }
-
-        .time-box span {
+        .num-box {
             font-family: 'Chakra Petch', sans-serif !important;
-            font-size: 1.9rem;
+            font-size: 1.8rem;
             font-weight: 700;
-            color: #ffffff;
-            display: block;
-            line-height: 1;
-            text-shadow: 0 0 8px #ffffff, 0 0 16px #e0aaff, 0 0 28px #9d4edd;
+            color: #fff;
+            background: rgba(123, 44, 191, 0.2);
+            border: 1.5px solid #c77dff;
+            border-radius: 10px;
+            padding: 8px 10px;
+            min-width: 52px;
+            text-align: center;
+            box-shadow: 0 0 12px rgba(199, 125, 255, 0.4), inset 0 0 8px rgba(157, 78, 221, 0.3);
+            text-shadow: 0 0 8px #e0aaff, 0 0 18px #c77dff;
         }
 
         .colon {
@@ -144,12 +139,12 @@
             font-weight: 700;
             color: #e0aaff;
             text-shadow: 0 0 10px #c77dff;
-            animation: pulse 1s infinite alternate;
+            animation: pulse 1s infinite;
         }
 
         @keyframes pulse {
-            from { opacity: 0.4; }
-            to { opacity: 1; }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
         }
 
         .greeting-card {
@@ -266,16 +261,14 @@
             padding-bottom: 15px;
         }
 
-        @media (max-width: 420px) {
-            .time-box {
-                padding: 6px 8px;
-                min-width: 44px;
-            }
-            .time-box span {
-                font-size: 1.45rem;
+        @media (max-width: 400px) {
+            .num-box {
+                font-size: 1.35rem;
+                min-width: 42px;
+                padding: 6px 6px;
             }
             .colon {
-                font-size: 1.4rem;
+                font-size: 1.35rem;
             }
         }
     </style>
@@ -327,15 +320,15 @@
         <div class="card countdown-card">
             <div class="card-label">العد التنازلي لعيد الميلاد القادم</div>
             <div class="countdown-display" id="countdown">
-                <div class="time-box"><span id="c-months">00</span></div>
-                <div class="colon">:</div>
-                <div class="time-box"><span id="c-days">00</span></div>
-                <div class="colon">:</div>
-                <div class="time-box"><span id="c-hours">00</span></div>
-                <div class="colon">:</div>
-                <div class="time-box"><span id="c-minutes">00</span></div>
-                <div class="colon">:</div>
-                <div class="time-box"><span id="c-seconds">00</span></div>
+                <div class="num-box" id="c-months">00</div>
+                <span class="colon">:</span>
+                <div class="num-box" id="c-days">00</div>
+                <span class="colon">:</span>
+                <div class="num-box" id="c-hours">00</div>
+                <span class="colon">:</span>
+                <div class="num-box" id="c-minutes">00</div>
+                <span class="colon">:</span>
+                <div class="num-box" id="c-seconds">00</div>
             </div>
         </div>
 
@@ -365,53 +358,19 @@
     </footer>
 
     <script>
-        const GITHUB_CONFIG = {
-            owner: 'zenon90',
-            repo: 'profile',
-            path: 'data.json',
-            token: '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'
-        };
-
-        const API_HEADERS = {
-            'Authorization': `Bearer ${GITHUB_CONFIG.token}`,
-            'Accept': 'application/vnd.github+json',
-            'X-GitHub-Api-Version': '2022-11-28',
-            'Content-Type': 'application/json'
-        };
-
-        function utf8ToBase64(str) {
-            const bytes = new TextEncoder().encode(str);
-            let binString = '';
-            bytes.forEach((byte) => { binString += String.fromCharCode(byte); });
-            return btoa(binString);
-        }
-
-        function base64ToUtf8(base64) {
-            const cleanBase64 = base64.replace(/\s/g, '');
-            const binString = atob(cleanBase64);
-            const bytes = Uint8Array.from(binString, (m) => m.codePointAt(0));
-            return new TextDecoder().decode(bytes);
-        }
+        const DB_URL = 'https://zenon-profile-default-rtdb.firebaseio.com';
 
         async function loadSiteData() {
             try {
-                const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}?t=${Date.now()}`;
-                const res = await fetch(url, { headers: API_HEADERS, cache: 'no-store' });
+                const res = await fetch(`${DB_URL}/grade.json`);
                 if (res.ok) {
-                    const data = await res.json();
-                    const content = JSON.parse(base64ToUtf8(data.content));
-                    if (content.grade) {
-                        document.getElementById('grade-display').textContent = content.grade;
-                    }
-                } else {
-                    const localRes = await fetch(`data.json?t=${Date.now()}`, { cache: 'no-store' });
-                    if (localRes.ok) {
-                        const localData = await localRes.json();
-                        if (localData.grade) document.getElementById('grade-display').textContent = localData.grade;
+                    const grade = await res.json();
+                    if (grade) {
+                        document.getElementById('grade-display').textContent = grade;
                     }
                 }
             } catch (err) {
-                console.error(err);
+                console.log('تعذر جلب السنة الدراسية، يتم عرض القيمة الافتراضية.');
             }
         }
 
@@ -471,51 +430,26 @@
             btn.textContent = 'جاري الإرسال...';
 
             try {
-                const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
-                let currentJson = { grade: 'الصف الثاني الثانوي', messages: [] };
-                let fileSha = null;
-
-                const getRes = await fetch(`${url}?t=${Date.now()}`, { headers: API_HEADERS, cache: 'no-store' });
-                
-                if (getRes.ok) {
-                    const fileData = await getRes.json();
-                    fileSha = fileData.sha;
-                    currentJson = JSON.parse(base64ToUtf8(fileData.content));
-                } else if (getRes.status !== 404) {
-                    const errInfo = await getRes.json();
-                    throw new Error(`خطأ (${getRes.status}): ${errInfo.message}`);
-                }
-
-                if (!Array.isArray(currentJson.messages)) currentJson.messages = [];
-                currentJson.messages.push({
-                    id: Date.now(),
-                    name: name,
-                    phone: phone,
-                    message: message,
-                    date: new Date().toLocaleString('ar-EG')
+                const res = await fetch(`${DB_URL}/messages.json`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: name,
+                        phone: phone,
+                        message: message,
+                        date: new Date().toLocaleString('ar-EG'),
+                        timestamp: Date.now()
+                    })
                 });
 
-                const bodyPayload = {
-                    message: `New greeting from ${name}`,
-                    content: utf8ToBase64(JSON.stringify(currentJson, null, 2))
-                };
-                if (fileSha) bodyPayload.sha = fileSha;
-
-                const updateRes = await fetch(url, {
-                    method: 'PUT',
-                    headers: API_HEADERS,
-                    body: JSON.stringify(bodyPayload)
-                });
-
-                if (updateRes.ok) {
+                if (res.ok) {
                     document.getElementById('greeting-form').reset();
                     showToast();
                 } else {
-                    const errData = await updateRes.json();
-                    alert(`فشل الإرسال (${updateRes.status}): ${errData.message}`);
+                    alert('حدث خطأ أثناء الإرسال، تأكد من تفعيل وضع الاختبار في Firebase.');
                 }
             } catch (error) {
-                alert(error.message || 'تعذر الاتصال بقاعدة البيانات، تأكد من صلاحيات المفتاح.');
+                alert('تعذر الاتصال بالخادم، تحقق من اتصالك بالإنترنت.');
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'إرسال المعايدة';

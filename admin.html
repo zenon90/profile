@@ -89,11 +89,6 @@
             box-shadow: 0 0 15px var(--purple-neon);
         }
 
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
         .btn-danger {
             background: #9b111e;
             width: auto;
@@ -169,40 +164,7 @@
     </div>
 
     <script>
-const t1 = 'ghp_tAkXmzkyQvYjTh2M';
-const t2 = 'tyuTUIEvA9v7qR49aD4G';
-
-const GITHUB_CONFIG = {
-    owner: 'zenon90',
-    repo: 'profile',
-    path: 'data.json',
-    token: t1 + t2
-};
-            
-
-        const API_HEADERS = {
-            'Authorization': `Bearer ${GITHUB_CONFIG.token}`,
-            'Accept': 'application/vnd.github+json',
-            'X-GitHub-Api-Version': '2022-11-28',
-            'Content-Type': 'application/json'
-        };
-
-        let currentSha = null;
-        let currentData = { grade: 'الصف الثاني الثانوي', messages: [] };
-
-        function utf8ToBase64(str) {
-            const bytes = new TextEncoder().encode(str);
-            let binString = '';
-            bytes.forEach((byte) => { binString += String.fromCharCode(byte); });
-            return btoa(binString);
-        }
-
-        function base64ToUtf8(base64) {
-            const cleanBase64 = base64.replace(/\s/g, '');
-            const binString = atob(cleanBase64);
-            const bytes = Uint8Array.from(binString, (m) => m.codePointAt(0));
-            return new TextDecoder().decode(bytes);
-        }
+        const DB_URL = 'https://zenon-profile-default-rtdb.firebaseio.com';
 
         function checkLogin() {
             const pass = document.getElementById('admin-pass').value;
@@ -220,44 +182,31 @@ const GITHUB_CONFIG = {
         });
 
         async function fetchAdminData() {
-            const list = document.getElementById('messages-list');
-            list.innerHTML = '<p style="margin-top: 15px; color: #b583e7;">جاري الاتصال بقاعدة البيانات...</p>';
             try {
-                const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}?t=${Date.now()}`;
-                const res = await fetch(url, { headers: API_HEADERS, cache: 'no-store' });
+                const res = await fetch(`${DB_URL}/.json`);
+                if (!res.ok) throw new Error('خطأ في الاتصال');
                 
-                if (res.ok) {
-                    const file = await res.json();
-                    currentSha = file.sha;
-                    currentData = JSON.parse(base64ToUtf8(file.content));
-                    document.getElementById('grade-input').value = currentData.grade || '';
-                    renderMessages();
-                } else if (res.status === 404) {
-                    currentSha = null;
-                    currentData = { grade: 'الصف الثاني الثانوي', messages: [] };
-                    document.getElementById('grade-input').value = currentData.grade;
-                    renderMessages();
-                } else {
-                    const errInfo = await res.json();
-                    alert(`خطأ (${res.status}): ${errInfo.message}`);
-                }
+                const data = await res.json() || {};
+                document.getElementById('grade-input').value = data.grade || 'الصف الثاني الثانوي';
+                renderMessages(data.messages || {});
             } catch (err) {
-                alert('تعذر الاتصال بـ GitHub، تحقق من الإنترنت أو صلاحيات المفتاح.');
+                alert('تعذر جلب البيانات من Firebase.');
             }
         }
 
-        function renderMessages() {
+        function renderMessages(messagesObj) {
             const list = document.getElementById('messages-list');
-            const msgs = currentData.messages || [];
-            document.getElementById('msg-count').textContent = msgs.length;
+            const keys = Object.keys(messagesObj);
+            document.getElementById('msg-count').textContent = keys.length;
 
-            if (msgs.length === 0) {
+            if (keys.length === 0) {
                 list.innerHTML = '<p style="margin-top: 15px; color: #b583e7;">لا توجد معايدات حتى الآن.</p>';
                 return;
             }
 
             list.innerHTML = '';
-            [...msgs].reverse().forEach((m) => {
+            keys.reverse().forEach((key) => {
+                const m = messagesObj[key];
                 const div = document.createElement('div');
                 div.className = 'msg-item';
                 div.innerHTML = `
@@ -267,34 +216,10 @@ const GITHUB_CONFIG = {
                     </div>
                     <div class="msg-body">${m.message}</div>
                     <div class="msg-date">🕒 ${m.date || ''}</div>
-                    <button class="btn btn-danger" onclick="deleteMessage(${m.id})">حذف المعايدة</button>
+                    <button class="btn btn-danger" onclick="deleteMessage('${key}')">حذف المعايدة</button>
                 `;
                 list.appendChild(div);
             });
-        }
-
-        async function saveToGithub(commitMsg) {
-            const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
-            const payload = {
-                message: commitMsg,
-                content: utf8ToBase64(JSON.stringify(currentData, null, 2))
-            };
-            if (currentSha) payload.sha = currentSha;
-
-            const res = await fetch(url, {
-                method: 'PUT',
-                headers: API_HEADERS,
-                body: JSON.stringify(payload)
-            });
-
-            if (res.ok) {
-                const updated = await res.json();
-                currentSha = updated.content.sha;
-                return { ok: true };
-            } else {
-                const err = await res.json();
-                return { ok: false, msg: `(${res.status}) ${err.message}` };
-            }
         }
 
         async function updateGrade() {
@@ -304,26 +229,39 @@ const GITHUB_CONFIG = {
 
             btn.disabled = true;
             btn.textContent = 'جاري الحفظ...';
-            currentData.grade = newGrade;
 
-            const result = await saveToGithub('Update grade from admin panel');
-            if (result.ok) {
-                alert('تم تحديث السنة الدراسية بنجاح!');
-            } else {
-                alert('فشل الحفظ: ' + result.msg);
+            try {
+                const res = await fetch(`${DB_URL}/grade.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newGrade)
+                });
+                if (res.ok) {
+                    alert('تم تحديث السنة الدراسية بنجاح!');
+                } else {
+                    alert('حدث خطأ أثناء الحفظ.');
+                }
+            } catch (e) {
+                alert('خطأ في الاتصال.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'حفظ التعديل';
             }
-            btn.disabled = false;
-            btn.textContent = 'حفظ التعديل';
         }
 
-        async function deleteMessage(id) {
+        async function deleteMessage(key) {
             if (!confirm('هل أنت متأكد من حذف هذه المعايدة؟')) return;
-            currentData.messages = currentData.messages.filter(m => m.id !== id);
-            const result = await saveToGithub('Delete greeting message');
-            if (result.ok) {
-                renderMessages();
-            } else {
-                alert('فشل الحذف: ' + result.msg);
+            try {
+                const res = await fetch(`${DB_URL}/messages/${key}.json`, {
+                    method: 'DELETE'
+                });
+                if (res.ok) {
+                    fetchAdminData();
+                } else {
+                    alert('فشل الحذف.');
+                }
+            } catch (e) {
+                alert('خطأ في الاتصال.');
             }
         }
     </script>
