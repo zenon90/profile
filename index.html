@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zenon Profile</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='96' fill='%23090312'/%3E%3Cellipse cx='100' cy='100' rx='85' ry='26' fill='none' stroke='%23e08aff' stroke-width='7' transform='rotate(-20 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='70' ry='20' fill='none' stroke='%23b026ff' stroke-width='5' transform='rotate(-20 100 100)'/%3E%3Ccircle cx='100' cy='100' r='36' fill='%23000000' stroke='%23d46bff' stroke-width='6'/%3E%3C/svg%3E">
+    <title>zenon profile</title>
+    <!-- أيقونة الثقب الأسود البنفسجي في شريط تبويب المتصفح -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='98' fill='%23090312'/%3E%3Cellipse cx='100' cy='100' rx='85' ry='26' fill='none' stroke='%23e08aff' stroke-width='6' transform='rotate(-20 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='70' ry='20' fill='none' stroke='%23b026ff' stroke-width='4' transform='rotate(-20 100 100)'/%3E%3Ccircle cx='100' cy='100' r='36' fill='%23000000' stroke='%23d46bff' stroke-width='5'/%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -31,7 +32,6 @@
         body {
             background-color: var(--bg-dark);
             background-image: radial-gradient(circle at top, #240046 0%, #090312 70%);
-            background-attachment: scroll;
             color: var(--text-color);
             min-height: 100vh;
             display: flex;
@@ -48,7 +48,6 @@
             display: flex;
             flex-direction: column;
             gap: 18px;
-            transform: translateZ(0);
         }
 
         .header-section {
@@ -62,7 +61,7 @@
             color: #fff;
             text-transform: lowercase;
             letter-spacing: 2px;
-            text-shadow: 0 0 10px #c77dff, 0 0 20px #9d4edd, 0 0 40px #7b2cbf;
+            text-shadow: 0 0 10px #c77dff, 0 0 20px #9d4edd;
             margin-bottom: 20px;
         }
 
@@ -91,16 +90,19 @@
             border-radius: 16px;
             padding: 18px 22px;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-            contain: content;
+            will-change: transform, box-shadow;
             transform: translateZ(0);
-            transition: transform 0.15s ease-out, border-color 0.15s ease-out;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+            cursor: pointer;
         }
 
-        @media (hover: hover) {
-            .card:hover {
-                transform: translateY(-2px) translateZ(0);
-                border-color: var(--purple-neon);
-            }
+        .card:hover,
+        .card:active,
+        .card:focus-within {
+            transform: translateY(-4px) scale(1.015);
+            border-color: #e0aaff;
+            background-color: #1b0b33;
+            box-shadow: 0 0 18px rgba(199, 125, 255, 0.65), 0 0 32px rgba(157, 78, 221, 0.4), inset 0 0 12px rgba(224, 170, 255, 0.25);
         }
 
         .card-label {
@@ -116,7 +118,6 @@
             line-height: 1.6;
         }
 
-        /* تصميم عداد عيد الميلاد المتوهج */
         .countdown-card {
             text-align: center;
             border: 1px solid var(--purple-neon);
@@ -137,7 +138,7 @@
             font-size: 1.8rem;
             font-weight: 700;
             color: #fff;
-            background: rgba(123, 44, 191, 0.22);
+            background: rgba(123, 44, 191, 0.2);
             border: 1.5px solid #c77dff;
             border-radius: 10px;
             padding: 8px 10px;
@@ -152,9 +153,8 @@
             font-size: 1.8rem;
             font-weight: 700;
             color: #e0aaff;
-            text-shadow: 0 0 8px #c77dff;
+            text-shadow: 0 0 10px #c77dff;
             animation: pulse 1s infinite;
-            will-change: opacity;
         }
 
         @keyframes pulse {
@@ -162,9 +162,9 @@
             50% { opacity: 0.3; }
         }
 
-        /* بطاقة المعايدة */
         .greeting-card {
             border-top: 3px solid var(--purple-neon);
+            cursor: default;
         }
 
         .greeting-title {
@@ -204,7 +204,7 @@
 
         .custom-input:focus {
             border-color: #e0aaff;
-            box-shadow: 0 0 10px rgba(199, 125, 255, 0.45);
+            box-shadow: 0 0 12px rgba(199, 125, 255, 0.5);
         }
 
         textarea.custom-input {
@@ -222,13 +222,14 @@
             font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 0 12px rgba(157, 78, 221, 0.45);
+            box-shadow: 0 0 14px rgba(157, 78, 221, 0.5);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .submit-btn:hover {
-            box-shadow: 0 0 20px rgba(224, 170, 255, 0.75);
-            transform: scale(1.01);
+        .submit-btn:hover,
+        .submit-btn:active {
+            box-shadow: 0 0 24px rgba(224, 170, 255, 0.85);
+            transform: scale(1.015);
         }
 
         .submit-btn:disabled {
@@ -245,7 +246,7 @@
             text-shadow: 0 0 5px rgba(255, 59, 59, 0.3);
         }
 
-        /* قسم الثقب الأسود النيون */
+        /* قسم الثقب الأسود البنفسجي الثابت */
         .blackhole-section {
             display: flex;
             flex-direction: column;
@@ -253,35 +254,35 @@
             justify-content: center;
             text-decoration: none;
             margin-top: 28px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             transition: transform 0.2s ease;
         }
 
-        .blackhole-section:hover {
-            transform: scale(1.05);
+        .blackhole-section:hover,
+        .blackhole-section:active {
+            transform: scale(1.06);
         }
 
         .blackhole-svg {
-            width: 135px;
-            height: 135px;
-            filter: drop-shadow(0 0 10px #b026ff) drop-shadow(0 0 20px rgba(224, 138, 255, 0.5));
+            width: 115px;
+            height: 115px;
+            filter: drop-shadow(0 0 10px #b026ff) drop-shadow(0 0 20px #7b2cbf);
         }
 
         .dev-link-text {
             margin-top: 4px;
-            color: #e0aaff;
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: bold;
-            text-shadow: 0 0 8px #b026ff, 0 0 16px #7b2cbf;
+            color: #e0aaff;
+            text-shadow: 0 0 8px #c77dff, 0 0 16px #9d4edd;
             letter-spacing: 0.5px;
         }
 
-        /* الإشعارات */
         .toast-notification {
             position: fixed;
             top: 25px;
             left: 50%;
-            transform: translate3d(-50%, -180%, 0);
+            transform: translateX(-50%) translateY(-150%);
             background: linear-gradient(135deg, #3c096c, #7b2cbf);
             border: 2px solid #e0aaff;
             color: #fff;
@@ -289,23 +290,22 @@
             border-radius: 14px;
             font-size: 1.1rem;
             font-weight: bold;
-            box-shadow: 0 0 20px #c77dff;
+            box-shadow: 0 0 25px #c77dff;
             z-index: 9999;
             text-align: center;
             transition: transform 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            will-change: transform;
             width: 90%;
             max-width: 420px;
         }
 
-        .toast-notification.error {
-            background: linear-gradient(135deg, #4a0404, #9b111e);
-            border-color: #ff6b6b;
-            box-shadow: 0 0 20px rgba(255, 59, 59, 0.7);
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
         }
 
-        .toast-notification.show {
-            transform: translate3d(-50%, 0, 0);
+        .toast-notification.error-toast {
+            background: linear-gradient(135deg, #4a0418, #9b111e);
+            border-color: #ff6b6b;
+            box-shadow: 0 0 25px rgba(255, 59, 59, 0.7);
         }
 
         footer {
@@ -342,37 +342,37 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" tabindex="0">
             <div class="card-label">الاسم</div>
             <div class="card-value">فارس خليل احمد</div>
         </div>
 
-        <div class="card">
+        <div class="card" tabindex="0">
             <div class="card-label">العمر</div>
             <div class="card-value" id="age-display">جاري الحساب...</div>
         </div>
 
-        <div class="card">
+        <div class="card" tabindex="0">
             <div class="card-label">تاريخ الميلاد</div>
             <div class="card-value">2010/02/14</div>
         </div>
 
-        <div class="card">
+        <div class="card" tabindex="0">
             <div class="card-label">السنة الدراسية</div>
             <div class="card-value" id="grade-display">الصف الثاني الثانوي</div>
         </div>
 
-        <div class="card">
+        <div class="card" tabindex="0">
             <div class="card-label">الحالة الاجتماعية</div>
             <div class="card-value">مرتبط</div>
         </div>
 
-        <div class="card">
+        <div class="card" tabindex="0">
             <div class="card-label">نبذه</div>
             <div class="card-value">متعلم 21 لغة برمجه ، 3 لغات اجنبية ، مطور برامج خبير</div>
         </div>
 
-        <div class="card countdown-card">
+        <div class="card countdown-card" tabindex="0">
             <div class="card-label">العد التنازلي لعيد الميلاد القادم</div>
             <div class="countdown-display" id="countdown">
                 <div class="num-box" id="c-months">00</div>
@@ -387,7 +387,7 @@
             </div>
         </div>
 
-        <div class="card greeting-card">
+        <div class="card greeting-card" tabindex="0">
             <h2 class="greeting-title">ارسل معايدتك إلى زينون</h2>
             <p class="greeting-subtitle">اكتب اسمك و رقمك و معايدتك</p>
             
@@ -408,7 +408,7 @@
         </div>
     </div>
 
-    <!-- صورة الثقب الأسود النيون فوق الحقوق -->
+    <!-- صورة الثقب الأسود البنفسجي الثابت فوق الحقوق -->
     <a href="https://zenon90.github.io/web" target="_blank" class="blackhole-section">
         <svg class="blackhole-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="100" cy="100" rx="85" ry="26" fill="none" stroke="#e08aff" stroke-width="3" transform="rotate(-20 100 100)" />
@@ -424,17 +424,6 @@
 
     <script>
         const DB_URL = 'https://zenon-profile-default-rtdb.firebaseio.com';
-
-        function normalizePhone(rawPhone) {
-            const arabicNums = '٠١٢٣٤٥٦٧٨٩';
-            const persianNums = '۰۱۲۳۴۵۶۷۸۹';
-            let cleaned = rawPhone.replace(/[٠-٩]/g, d => arabicNums.indexOf(d))
-                                  .replace(/[۰-۹]/g, d => persianNums.indexOf(d));
-            cleaned = cleaned.replace(/\D/g, '');
-            if (cleaned.startsWith('0020')) cleaned = '0' + cleaned.slice(4);
-            else if (cleaned.startsWith('20') && cleaned.length === 12) cleaned = '0' + cleaned.slice(2);
-            return cleaned;
-        }
 
         async function loadSiteData() {
             try {
@@ -453,7 +442,7 @@
         function updateAgeAndCountdown() {
             const now = new Date();
             const birthYear = 2010;
-            const birthMonth = 1;
+            const birthMonth = 1; // فبراير
             const birthDay = 14;
 
             let nextBirthday = new Date(now.getFullYear(), birthMonth, birthDay, 0, 0, 0);
@@ -495,6 +484,18 @@
             document.getElementById('c-seconds').textContent = pad(seconds);
         }
 
+        function normalizePhone(rawPhone) {
+            const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+            const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+            let cleaned = rawPhone
+                .replace(/[٠-٩]/g, d => arabicDigits.indexOf(d))
+                .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+                .replace(/[^0-9]/g, '');
+            if (cleaned.startsWith('00')) cleaned = cleaned.slice(2);
+            if (cleaned.startsWith('20') && cleaned.length === 12) cleaned = '0' + cleaned.slice(2);
+            return cleaned;
+        }
+
         document.getElementById('greeting-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('send-btn');
@@ -513,14 +514,13 @@
 
             try {
                 const checkRes = await fetch(`${DB_URL}/messages/${phoneKey}.json`);
-                if (checkRes.ok) {
-                    const existingMsg = await checkRes.json();
-                    if (existingMsg !== null) {
-                        showToast('عذراً! لقد قمت بإرسال معايدة من هذا الرقم مسبقاً، لا يمكن إرسال أكثر من معايدة واحدة 🚫', true);
-                        btn.disabled = false;
-                        btn.textContent = 'إرسال المعايدة';
-                        return;
-                    }
+                const existing = await checkRes.json();
+
+                if (existing !== null) {
+                    showToast('عذراً! لقد أرسلت معايدة بالفعل بهذا الرقم، لا يُسمح بأكثر من معايدة واحدة.', true);
+                    btn.disabled = false;
+                    btn.textContent = 'إرسال المعايدة';
+                    return;
                 }
 
                 const res = await fetch(`${DB_URL}/messages/${phoneKey}.json`, {
@@ -554,9 +554,9 @@
             const toast = document.getElementById('toast');
             toast.textContent = text;
             if (isError) {
-                toast.classList.add('error');
+                toast.classList.add('error-toast');
             } else {
-                toast.classList.remove('error');
+                toast.classList.remove('error-toast');
             }
             toast.classList.add('show');
             clearTimeout(toastTimer);
