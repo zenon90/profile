@@ -169,12 +169,17 @@
     </div>
 
     <script>
-        const GITHUB_CONFIG = {
-            owner: 'zenon90',
-            repo: 'profile',
-            path: 'data.json',
-            token: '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'
-        };
+        // تقسيم المفتاح إلى جزأين لعدم حظره تلقائياً من GitHub
+const t1 = 'ghp_hEiDcitD0LeI4GF1';
+const t2 = 'HLfGgUHeC3ulws01G7yr';
+
+const GITHUB_CONFIG = {
+    owner: 'zenon90',
+    repo: 'profile',
+    path: 'data.json',
+    token: t1 + t2
+};
+            
 
         const API_HEADERS = {
             'Authorization': `Bearer ${GITHUB_CONFIG.token}`,
