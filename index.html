@@ -255,44 +255,63 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* قسم الثقب الأسود وزيارة موقع المطور */
+        /* الثقب الأسود النيون الدوار */
         .blackhole-section {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             text-decoration: none;
-            margin-top: 30px;
-            padding: 10px;
+            margin-top: 28px;
             transition: transform 0.3s ease;
         }
 
         .blackhole-section:hover {
-            transform: scale(1.05);
+            transform: scale(1.06);
         }
 
         .blackhole-svg {
-            width: 140px;
-            height: 140px;
-            filter: drop-shadow(0 0 12px #b026ff) drop-shadow(0 0 25px #7b2cbf);
-            animation: spinGlow 8s linear infinite;
+            width: 130px;
+            height: 130px;
+            filter: drop-shadow(0 0 12px #b026ff) drop-shadow(0 0 24px #7b2cbf);
+            overflow: visible;
         }
 
-        @keyframes spinGlow {
-            0%, 100% { filter: drop-shadow(0 0 12px #b026ff) drop-shadow(0 0 22px #7b2cbf); }
-            50% { filter: drop-shadow(0 0 18px #e08aff) drop-shadow(0 0 32px #9d4edd); }
+        .ring-tilt {
+            transform: rotate(-20deg);
+            transform-origin: 100px 100px;
+        }
+
+        .orbit-outer {
+            transform-origin: 100px 100px;
+            animation: spinRing 6s linear infinite;
+        }
+
+        .orbit-inner {
+            transform-origin: 100px 100px;
+            animation: spinRingReverse 4s linear infinite;
+        }
+
+        @keyframes spinRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinRingReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
         }
 
         .dev-link-text {
             margin-top: 6px;
-            font-size: 1.05rem;
-            font-weight: bold;
             color: #e0aaff;
-            text-shadow: 0 0 10px #c77dff;
+            font-size: 1rem;
+            font-weight: bold;
+            text-shadow: 0 0 8px #c77dff, 0 0 16px #9d4edd;
+            letter-spacing: 0.5px;
         }
 
         footer {
-            margin-top: 15px;
+            margin-top: 18px;
             text-align: center;
             color: #b583e7;
             font-size: 0.95rem;
@@ -393,8 +412,14 @@
 
     <a href="https://zenon90.github.io/web" target="_blank" class="blackhole-section">
         <svg class="blackhole-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="100" cy="100" rx="85" ry="26" fill="none" stroke="#e08aff" stroke-width="3" transform="rotate(-20 100 100)" />
-            <ellipse cx="100" cy="100" rx="70" ry="20" fill="none" stroke="#b026ff" stroke-width="2" transform="rotate(-20 100 100)" />
+            <g class="ring-tilt">
+                <g class="orbit-outer">
+                    <ellipse cx="100" cy="100" rx="85" ry="26" fill="none" stroke="#e08aff" stroke-width="3" stroke-dasharray="180 35 60 25" stroke-linecap="round" />
+                </g>
+                <g class="orbit-inner">
+                    <ellipse cx="100" cy="100" rx="70" ry="20" fill="none" stroke="#b026ff" stroke-width="2.5" stroke-dasharray="120 30 50 20" stroke-linecap="round" />
+                </g>
+            </g>
             <circle cx="100" cy="100" r="36" fill="#000000" stroke="#d46bff" stroke-width="2.5" />
         </svg>
         <span class="dev-link-text">زيارة موقع المطور</span>
@@ -407,15 +432,16 @@
     <script>
         const DB_URL = 'https://zenon-profile-default-rtdb.firebaseio.com';
 
-        // توحيد صيغة رقم الهاتف لمنع التكرار (أرقام فقط)
-        function normalizePhone(phone) {
-            // تحويل الأرقام العربية إلى إنجليزية ثم حذف أي رموز أو مسافات
-            const arabicNums = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
-            let clean = phone.replace(/[٠-٩]/g, d => arabicNums[d]).replace(/\D/g, '');
-            // توحيد البادئة الدولية لمصر مثلاً (0020 أو +20 أو 201... إلى 01...)
-            if (clean.startsWith('0020')) clean = '0' + clean.slice(4);
-            else if (clean.startsWith('20') && clean.length === 12) clean = '0' + clean.slice(2);
-            return clean;
+        // توحيد صيغة رقم الهاتف لمنع التكرار بأي طريقة كتابة
+        function normalizePhone(rawPhone) {
+            const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+            const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+            let cleaned = rawPhone.replace(/[٠-٩]/g, d => arabicDigits.indexOf(d))
+                                  .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+                                  .replace(/\D/g, '');
+            if (cleaned.startsWith('0020')) cleaned = '0' + cleaned.slice(4);
+            else if (cleaned.startsWith('20') && cleaned.length === 12) cleaned = '0' + cleaned.slice(2);
+            return cleaned;
         }
 
         // جلب السنة الدراسية من Firebase
@@ -479,7 +505,7 @@
             document.getElementById('c-seconds').textContent = pad(seconds);
         }
 
-        // إرسال المعايدة مع التحقق من عدم إرسال أكثر من معايدة لنفس رقم الهاتف
+        // إرسال المعايدة إلى Firebase مع التحقق من عدم التكرار برقم الهاتف
         document.getElementById('greeting-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('send-btn');
@@ -497,19 +523,19 @@
             btn.textContent = 'جاري التحقق والإرسال...';
 
             try {
-                // 1. فحص هل رقم الهاتف أرسل معايدة مسبقاً
+                // 1. التحقق مما إذا كان هذا الرقم أرسل معايدة مسبقاً
                 const checkRes = await fetch(`${DB_URL}/messages/${phoneKey}.json`);
                 if (checkRes.ok) {
                     const existing = await checkRes.json();
                     if (existing !== null) {
-                        alert('عذراً! لقد قمت بإرسال معايدة لزينون مسبقاً بهذا الرقم، ولا يُسمح بإرسال أكثر من معايدة واحدة.');
+                        alert('عذراً! لقد قمت بإرسال معايدة مسبقاً بهذا الرقم، لا يُسمح بأكثر من معايدة واحدة.');
                         btn.disabled = false;
                         btn.textContent = 'إرسال المعايدة';
                         return;
                     }
                 }
 
-                // 2. تخزين المعايدة بمفتاح رقم الهاتف الموحد لمنع التكرار تماماً
+                // 2. حفظ المعايدة باستخدام رقم الهاتف الموحد كمفتاح
                 const res = await fetch(`${DB_URL}/messages/${phoneKey}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
