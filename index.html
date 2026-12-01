@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenon Profile</title>
+    <style>
+        :root {
+            --bg-dark: #090312;
+            --card-bg: #140826;
+            --purple-main: #7b2cbf;
+            --purple-neon: #c77dff;
+            --neon-glow: 0 0 12px #9d4edd, 0 0 25px #7b2cbf;
+            --text-color: #f3e8ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top, #240046 0%, #090312 70%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .site-title {
+            font-size: 2.4rem;
+            font-weight: bold;
+            color: #fff;
+            text-transform: lowercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #c77dff, 0 0 20px #9d4edd, 0 0 40px #7b2cbf;
+            margin-bottom: 20px;
+        }
+
+        .profile-img-wrapper {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(45deg, #5a189a, #e0aaff, #9d4edd);
+            box-shadow: var(--neon-glow);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: #1a0b2e;
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(199, 125, 255, 0.3);
+            border-radius: 16px;
+            padding: 18px 22px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(157, 78, 221, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--purple-neon);
+            box-shadow: 0 0 15px rgba(199, 125, 255, 0.35);
+        }
+
+        .card-label {
+            font-size: 0.9rem;
+            color: var(--purple-neon);
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .card-value {
+            font-size: 1.15rem;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .countdown-card {
+            text-align: center;
+            border: 1px solid var(--purple-neon);
+            background: linear-gradient(145deg, #18092e, #0f051d);
+        }
+
+        .countdown-display {
+            font-family: 'Courier New', Consolas, monospace !important;
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: #fff;
+            direction: ltr;
+            margin-top: 10px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 8px #e0aaff, 0 0 18px #c77dff, 0 0 30px #9d4edd;
+        }
+
+        .countdown-display span {
+            font-family: 'Courier New', Consolas, monospace !important;
+        }
+
+        .greeting-card {
+            border-top: 3px solid var(--purple-neon);
+        }
+
+        .greeting-title {
+            font-size: 1.3rem;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 5px;
+            text-shadow: 0 0 8px var(--purple-main);
+        }
+
+        .greeting-subtitle {
+            font-size: 0.9rem;
+            color: #d8b4fe;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .custom-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0b0416;
+            border: 1.5px solid #5a189a;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .custom-input::placeholder {
+            color: #8b68b3;
+        }
+
+        .custom-input:focus {
+            border-color: #e0aaff;
+            box-shadow: 0 0 12px rgba(199, 125, 255, 0.5);
+        }
+
+        textarea.custom-input {
+            resize: vertical;
+            min-height: 95px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(90deg, #7b2cbf, #9d4edd, #7b2cbf);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 25px rgba(224, 170, 255, 0.8);
+            transform: scale(1.01);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .warning-text {
+            color: #ff3b3b;
+            font-size: 0.88rem;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 59, 59, 0.3);
+        }
+
+        .toast-notification {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-150%);
+            background: linear-gradient(135deg, #3c096c, #7b2cbf);
+            border: 2px solid #e0aaff;
+            color: #fff;
+            padding: 16px 25px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 0 25px #c77dff;
+            z-index: 9999;
+            text-align: center;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            width: 90%;
+            max-width: 420px;
+        }
+
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer {
+            margin-top: 35px;
+            text-align: center;
+            color: #b583e7;
+            font-size: 0.95rem;
+            padding-bottom: 15px;
+        }
+
+        @media (max-width: 400px) {
+            .countdown-display {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast-notification">
+        سواء كنت بنت او ولد خد بوسه موووواااححححح 💋
+    </div>
+
+    <div class="container">
+        <div class="header-section">
+            <h1 class="site-title">zenon profile</h1>
+            <div class="profile-img-wrapper">
+                <img src="profile.jpg" alt="Zenon Profile" class="profile-img">
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">الاسم</div>
+            <div class="card-value">فارس خليل احمد</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">العمر</div>
+            <div class="card-value" id="age-display">جاري الحساب...</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">تاريخ الميلاد</div>
+            <div class="card-value">2010/02/14</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">السنة الدراسية</div>
+            <div class="card-value" id="grade-display">الصف الثاني الثانوي</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">الحالة الاجتماعية</div>
+            <div class="card-value">مرتبط</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">نبذه</div>
+            <div class="card-value">متعلم 21 لغة برمجه ، 3 لغات اجنبية ، مطور برامج خبير</div>
+        </div>
+
+        <div class="card countdown-card">
+            <div class="card-label">العد التنازلي لعيد الميلاد القادم</div>
+            <div class="countdown-display" id="countdown">
+                <span id="c-months">00</span> : 
+                <span id="c-days">00</span> : 
+                <span id="c-hours">00</span> : 
+                <span id="c-minutes">00</span> : 
+                <span id="c-seconds">00</span>
+            </div>
+        </div>
+
+        <div class="card greeting-card">
+            <h2 class="greeting-title">ارسل معايدتك إلى زينون</h2>
+            <p class="greeting-subtitle">اكتب اسمك و رقمك و معايدتك</p>
+            
+            <form id="greeting-form">
+                <div class="form-group">
+                    <input type="text" id="sender-name" class="custom-input" placeholder="الاسم" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="sender-phone" class="custom-input" placeholder="رقم الهاتف" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="sender-msg" class="custom-input" placeholder="اكتب معايدتك هنا (يسمح بالإيموجي والزخرفة ✨🎉)..." required></textarea>
+                </div>
+                <button type="submit" id="send-btn" class="submit-btn">إرسال المعايدة</button>
+            </form>
+
+            <p class="warning-text">لن يستطيع زينون فتح البطاقة الا في يوم ميلاده بالضبط</p>
+        </div>
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظه zenon 90 ®
+    </footer>
+
+    <script>
+        const GITHUB_CONFIG = {
+            owner: 'zenon90',
+            repo: 'profile',
+            path: 'data.json',
+            token: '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'
+        };
+
+        function utf8ToBase64(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+        function base64ToUtf8(str) {
+            return decodeURIComponent(escape(atob(str)));
+        }
+
+        async function loadSiteData() {
+            try {
+                const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}?t=${Date.now()}`;
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `token ${GITHUB_CONFIG.token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const content = JSON.parse(base64ToUtf8(data.content));
+                    if (content.grade) {
+                        document.getElementById('grade-display').textContent = content.grade;
+                    }
+                }
+            } catch (err) {
+                console.log('تعذر جلب البيانات، يتم عرض القيمة الافتراضية.');
+            }
+        }
+
+        function updateAgeAndCountdown() {
+            const now = new Date();
+            const birthYear = 2010;
+            const birthMonth = 1;
+            const birthDay = 14;
+
+            let nextBirthday = new Date(now.getFullYear(), birthMonth, birthDay, 0, 0, 0);
+            if (now >= nextBirthday) {
+                nextBirthday = new Date(now.getFullYear() + 1, birthMonth, birthDay, 0, 0, 0);
+            }
+
+            let actualAge = now.getFullYear() - birthYear;
+            const hadBirthdayThisYear = (now.getMonth() > birthMonth) || (now.getMonth() === birthMonth && now.getDate() >= birthDay);
+            if (!hadBirthdayThisYear) {
+                actualAge--;
+            }
+
+            let months = (nextBirthday.getFullYear() - now.getFullYear()) * 12 + (nextBirthday.getMonth() - now.getMonth());
+            let tempDate = new Date(now.getFullYear(), now.getMonth() + months, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds());
+            
+            if (tempDate > nextBirthday) {
+                months--;
+                tempDate = new Date(now.getFullYear(), now.getMonth() + months, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds());
+            }
+
+            const diffMs = nextBirthday - tempDate;
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diffMs / 1000 / 60) % 60);
+            const seconds = Math.floor((diffMs / 1000) % 60);
+
+            let displayedAge = actualAge;
+            if (months < 5) {
+                displayedAge = actualAge + 1;
+            }
+            document.getElementById('age-display').textContent = `${displayedAge} سنة`;
+
+            const pad = (n) => String(n).padStart(2, '0');
+            document.getElementById('c-months').textContent = pad(months);
+            document.getElementById('c-days').textContent = pad(days);
+            document.getElementById('c-hours').textContent = pad(hours);
+            document.getElementById('c-minutes').textContent = pad(minutes);
+            document.getElementById('c-seconds').textContent = pad(seconds);
+        }
+
+        document.getElementById('greeting-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('send-btn');
+            const name = document.getElementById('sender-name').value.trim();
+            const phone = document.getElementById('sender-phone').value.trim();
+            const message = document.getElementById('sender-msg').value.trim();
+
+            btn.disabled = true;
+            btn.textContent = 'جاري الإرسال...';
+
+            try {
+                const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
+                
+                const getRes = await fetch(url + `?t=${Date.now()}`, {
+                    headers: { 'Authorization': `token ${GITHUB_CONFIG.token}` }
+                });
+                
+                if (!getRes.ok) throw new Error('فشل الاتصال بقاعدة البيانات');
+                
+                const fileData = await getRes.json();
+                const currentJson = JSON.parse(base64ToUtf8(fileData.content));
+
+                if (!Array.isArray(currentJson.messages)) currentJson.messages = [];
+                currentJson.messages.push({
+                    id: Date.now(),
+                    name: name,
+                    phone: phone,
+                    message: message,
+                    date: new Date().toLocaleString('ar-EG')
+                });
+
+                const updateRes = await fetch(url, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${GITHUB_CONFIG.token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `New birthday greeting from ${name}`,
+                        content: utf8ToBase64(JSON.stringify(currentJson, null, 2)),
+                        sha: fileData.sha
+                    })
+                });
+
+                if (updateRes.ok) {
+                    document.getElementById('greeting-form').reset();
+                    showToast();
+                } else {
+                    alert('حدث خطأ أثناء الإرسال، تأكد من وجود ملف data.json في المستودع.');
+                }
+            } catch (error) {
+                alert('حدث خطأ في الاتصال بقاعدة البيانات.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'إرسال المعايدة';
+            }
+        });
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        loadSiteData();
+        updateAgeAndCountdown();
+        setInterval(updateAgeAndCountdown, 1000);
+    </script>
+</body>
+</html>

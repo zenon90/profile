@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenon Admin Panel</title>
+    <style>
+        :root {
+            --bg-dark: #090312;
+            --card-bg: #140826;
+            --purple-main: #7b2cbf;
+            --purple-neon: #c77dff;
+            --text-color: #f3e8ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top, #240046 0%, #090312 70%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 15px var(--purple-neon);
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(199, 125, 255, 0.4);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0b0416;
+            border: 1.5px solid #5a189a;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: var(--purple-neon);
+            box-shadow: 0 0 10px rgba(199, 125, 255, 0.5);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: linear-gradient(90deg, #7b2cbf, #9d4edd);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 15px var(--purple-neon);
+        }
+
+        .btn-danger {
+            background: #9b111e;
+            width: auto;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .msg-item {
+            background: #0e051c;
+            border: 1px solid #5a189a;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 12px;
+        }
+
+        .msg-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--purple-neon);
+            font-weight: bold;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(199, 125, 255, 0.2);
+            padding-bottom: 6px;
+        }
+
+        .msg-body {
+            white-space: pre-wrap;
+            line-height: 1.6;
+            color: #fff;
+            font-size: 1.05rem;
+        }
+
+        .msg-date {
+            font-size: 0.8rem;
+            color: #9d75cb;
+            margin-top: 8px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>لوحة تحكم Zenon</h1>
+
+        <div id="login-box" class="card">
+            <label>أدخل كلمة المرور للدخول:</label>
+            <input type="password" id="admin-pass" class="input-field" placeholder="كلمة المرور...">
+            <button onclick="checkLogin()" class="btn">دخول</button>
+        </div>
+
+        <div id="dashboard" class="hidden">
+            <div class="card" style="margin-bottom: 20px;">
+                <h3 style="color: var(--purple-neon);">تعديل السنة الدراسية</h3>
+                <input type="text" id="grade-input" class="input-field" placeholder="مثال: الصف الثالث الثانوي">
+                <button onclick="updateGrade()" id="save-grade-btn" class="btn">حفظ التعديل</button>
+            </div>
+
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="color: var(--purple-neon);">المعايدات الواردة (<span id="msg-count">0</span>)</h3>
+                    <button onclick="fetchAdminData()" class="btn" style="width: auto; padding: 8px 15px; font-size: 0.9rem;">تحديث</button>
+                </div>
+                <div id="messages-list">
+                    <p style="margin-top: 15px; color: #b583e7;">جاري تحميل المعايدات...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GITHUB_CONFIG = {
+            owner: 'zenon90',
+            repo: 'profile',
+            path: 'data.json',
+            token: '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'
+        };
+
+        let currentSha = '';
+        let currentData = { grade: '', messages: [] };
+
+        function utf8ToBase64(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+        function base64ToUtf8(str) {
+            return decodeURIComponent(escape(atob(str)));
+        }
+
+        function checkLogin() {
+            const pass = document.getElementById('admin-pass').value;
+            if (pass === 'zenfar135792468') {
+                document.getElementById('login-box').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+                fetchAdminData();
+            } else {
+                alert('كلمة المرور غير صحيحة!');
+            }
+        }
+
+        document.getElementById('admin-pass').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkLogin();
+        });
+
+        async function fetchAdminData() {
+            try {
+                const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}?t=${Date.now()}`;
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `token ${GITHUB_CONFIG.token}` }
+                });
+                
+                if (!res.ok) throw new Error('خطأ في الاتصال');
+                
+                const file = await res.json();
+                currentSha = file.sha;
+                currentData = JSON.parse(base64ToUtf8(file.content));
+
+                document.getElementById('grade-input').value = currentData.grade || '';
+                renderMessages();
+            } catch (err) {
+                alert('تعذر جلب البيانات. تأكد من وجود ملف data.json في المستودع.');
+            }
+        }
+
+        function renderMessages() {
+            const list = document.getElementById('messages-list');
+            const msgs = currentData.messages || [];
+            document.getElementById('msg-count').textContent = msgs.length;
+
+            if (msgs.length === 0) {
+                list.innerHTML = '<p style="margin-top: 15px; color: #b583e7;">لا توجد معايدات حتى الآن.</p>';
+                return;
+            }
+
+            list.innerHTML = '';
+            [...msgs].reverse().forEach((m) => {
+                const div = document.createElement('div');
+                div.className = 'msg-item';
+                div.innerHTML = `
+                    <div class="msg-header">
+                        <span>👤 ${m.name}</span>
+                        <span dir="ltr">📞 ${m.phone}</span>
+                    </div>
+                    <div class="msg-body">${m.message}</div>
+                    <div class="msg-date">🕒 ${m.date || ''}</div>
+                    <button class="btn btn-danger" onclick="deleteMessage(${m.id})">حذف المعايدة</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        async function saveToGithub(commitMsg) {
+            const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
+            const res = await fetch(url, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `token ${GITHUB_CONFIG.token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: commitMsg,
+                    content: utf8ToBase64(JSON.stringify(currentData, null, 2)),
+                    sha: currentSha
+                })
+            });
+
+            if (res.ok) {
+                const updated = await res.json();
+                currentSha = updated.content.sha;
+                return true;
+            }
+            return false;
+        }
+
+        async function updateGrade() {
+            const btn = document.getElementById('save-grade-btn');
+            const newGrade = document.getElementById('grade-input').value.trim();
+            if (!newGrade) return;
+
+            btn.disabled = true;
+            btn.textContent = 'جاري الحفظ...';
+            currentData.grade = newGrade;
+
+            const success = await saveToGithub('Update grade from admin panel');
+            if (success) {
+                alert('تم تحديث السنة الدراسية بنجاح!');
+            } else {
+                alert('حدث خطأ أثناء الحفظ.');
+            }
+            btn.disabled = false;
+            btn.textContent = 'حفظ التعديل';
+        }
+
+        async function deleteMessage(id) {
+            if (!confirm('هل أنت متأكد من حذف هذه المعايدة؟')) return;
+            currentData.messages = currentData.messages.filter(m => m.id !== id);
+            const success = await saveToGithub('Delete greeting message');
+            if (success) {
+                renderMessages();
+            } else {
+                alert('فشل الحذف.');
+            }
+        }
+    </script>
+</body>
+</html>
