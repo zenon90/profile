@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zenon Profile</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='96' fill='%23090312'/%3E%3Cellipse cx='100' cy='100' rx='85' ry='26' fill='none' stroke='%23e08aff' stroke-width='7' transform='rotate(-20 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='70' ry='20' fill='none' stroke='%23b026ff' stroke-width='5' transform='rotate(-20 100 100)'/%3E%3Ccircle cx='100' cy='100' r='36' fill='%23000000' stroke='%23d46bff' stroke-width='6'/%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -15,21 +16,22 @@
             --text-color: #f3e8ff;
         }
 
-        html {
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: Tahoma, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             background-color: var(--bg-dark);
             background-image: radial-gradient(circle at top, #240046 0%, #090312 70%);
+            background-attachment: scroll;
             color: var(--text-color);
             min-height: 100vh;
             display: flex;
@@ -37,7 +39,7 @@
             align-items: center;
             padding: 30px 15px;
             overflow-x: hidden;
-            overscroll-behavior-y: contain;
+            -webkit-overflow-scrolling: touch;
         }
 
         .container {
@@ -46,7 +48,7 @@
             display: flex;
             flex-direction: column;
             gap: 18px;
-            will-change: transform;
+            transform: translateZ(0);
         }
 
         .header-section {
@@ -88,15 +90,17 @@
             border: 1px solid rgba(199, 125, 255, 0.3);
             border-radius: 16px;
             padding: 18px 22px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            contain: content;
             transform: translateZ(0);
-            transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.15s ease-out, border-color 0.15s ease-out;
         }
 
-        .card:hover {
-            transform: translate3d(0, -2px, 0);
-            border-color: var(--purple-neon);
-            box-shadow: 0 0 15px rgba(199, 125, 255, 0.35);
+        @media (hover: hover) {
+            .card:hover {
+                transform: translateY(-2px) translateZ(0);
+                border-color: var(--purple-neon);
+            }
         }
 
         .card-label {
@@ -133,14 +137,14 @@
             font-size: 1.8rem;
             font-weight: 700;
             color: #fff;
-            background: rgba(123, 44, 191, 0.2);
+            background: rgba(123, 44, 191, 0.22);
             border: 1.5px solid #c77dff;
             border-radius: 10px;
             padding: 8px 10px;
             min-width: 52px;
             text-align: center;
-            box-shadow: 0 0 12px rgba(199, 125, 255, 0.4);
-            text-shadow: 0 0 8px #e0aaff, 0 0 18px #c77dff;
+            box-shadow: 0 0 10px rgba(199, 125, 255, 0.35);
+            text-shadow: 0 0 8px #e0aaff, 0 0 16px #c77dff;
         }
 
         .colon {
@@ -148,8 +152,9 @@
             font-size: 1.8rem;
             font-weight: 700;
             color: #e0aaff;
-            text-shadow: 0 0 10px #c77dff;
+            text-shadow: 0 0 8px #c77dff;
             animation: pulse 1s infinite;
+            will-change: opacity;
         }
 
         @keyframes pulse {
@@ -199,7 +204,7 @@
 
         .custom-input:focus {
             border-color: #e0aaff;
-            box-shadow: 0 0 12px rgba(199, 125, 255, 0.5);
+            box-shadow: 0 0 10px rgba(199, 125, 255, 0.45);
         }
 
         textarea.custom-input {
@@ -217,12 +222,12 @@
             font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(157, 78, 221, 0.5);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 0 12px rgba(157, 78, 221, 0.45);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
         .submit-btn:hover {
-            box-shadow: 0 0 25px rgba(224, 170, 255, 0.8);
+            box-shadow: 0 0 20px rgba(224, 170, 255, 0.75);
             transform: scale(1.01);
         }
 
@@ -240,40 +245,16 @@
             text-shadow: 0 0 5px rgba(255, 59, 59, 0.3);
         }
 
-        .toast-notification {
-            position: fixed;
-            top: 25px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-150%);
-            background: linear-gradient(135deg, #3c096c, #7b2cbf);
-            border: 2px solid #e0aaff;
-            color: #fff;
-            padding: 16px 25px;
-            border-radius: 14px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            box-shadow: 0 0 25px #c77dff;
-            z-index: 9999;
-            text-align: center;
-            transition: transform 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            width: 90%;
-            max-width: 420px;
-        }
-
-        .toast-notification.show {
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* الثقب الأسود البنفسجي الثابت */
+        /* قسم الثقب الأسود النيون */
         .blackhole-section {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            margin-top: 25px;
-            padding: 10px;
-            transition: transform 0.25s ease;
+            margin-top: 28px;
+            margin-bottom: 8px;
+            transition: transform 0.2s ease;
         }
 
         .blackhole-section:hover {
@@ -281,22 +262,54 @@
         }
 
         .blackhole-svg {
-            width: 115px;
-            height: 115px;
-            filter: drop-shadow(0 0 10px #b026ff) drop-shadow(0 0 20px #7b2cbf);
+            width: 135px;
+            height: 135px;
+            filter: drop-shadow(0 0 10px #b026ff) drop-shadow(0 0 20px rgba(224, 138, 255, 0.5));
         }
 
         .dev-link-text {
-            margin-top: 6px;
+            margin-top: 4px;
             color: #e0aaff;
             font-size: 1.05rem;
             font-weight: bold;
-            text-shadow: 0 0 8px #b026ff, 0 0 15px #7b2cbf;
+            text-shadow: 0 0 8px #b026ff, 0 0 16px #7b2cbf;
             letter-spacing: 0.5px;
         }
 
+        /* الإشعارات */
+        .toast-notification {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translate3d(-50%, -180%, 0);
+            background: linear-gradient(135deg, #3c096c, #7b2cbf);
+            border: 2px solid #e0aaff;
+            color: #fff;
+            padding: 16px 25px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 0 20px #c77dff;
+            z-index: 9999;
+            text-align: center;
+            transition: transform 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            will-change: transform;
+            width: 90%;
+            max-width: 420px;
+        }
+
+        .toast-notification.error {
+            background: linear-gradient(135deg, #4a0404, #9b111e);
+            border-color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(255, 59, 59, 0.7);
+        }
+
+        .toast-notification.show {
+            transform: translate3d(-50%, 0, 0);
+        }
+
         footer {
-            margin-top: 15px;
+            margin-top: 12px;
             text-align: center;
             color: #b583e7;
             font-size: 0.95rem;
@@ -395,6 +408,7 @@
         </div>
     </div>
 
+    <!-- صورة الثقب الأسود النيون فوق الحقوق -->
     <a href="https://zenon90.github.io/web" target="_blank" class="blackhole-section">
         <svg class="blackhole-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="100" cy="100" rx="85" ry="26" fill="none" stroke="#e08aff" stroke-width="3" transform="rotate(-20 100 100)" />
@@ -411,19 +425,14 @@
     <script>
         const DB_URL = 'https://zenon-profile-default-rtdb.firebaseio.com';
 
-        function normalizePhone(phoneStr) {
-            const arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-            const persianNums = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-            let cleaned = phoneStr;
-            for (let i = 0; i < 10; i++) {
-                cleaned = cleaned.replace(new RegExp(arabicNums[i], 'g'), i)
-                                 .replace(new RegExp(persianNums[i], 'g'), i);
-            }
-            cleaned = cleaned.replace(/[^0-9]/g, '');
-            if (cleaned.startsWith('00')) cleaned = cleaned.slice(2);
-            if (cleaned.length > 9) {
-                return cleaned.slice(-9);
-            }
+        function normalizePhone(rawPhone) {
+            const arabicNums = '٠١٢٣٤٥٦٧٨٩';
+            const persianNums = '۰۱۲۳۴۵۶۷۸۹';
+            let cleaned = rawPhone.replace(/[٠-٩]/g, d => arabicNums.indexOf(d))
+                                  .replace(/[۰-۹]/g, d => persianNums.indexOf(d));
+            cleaned = cleaned.replace(/\D/g, '');
+            if (cleaned.startsWith('0020')) cleaned = '0' + cleaned.slice(4);
+            else if (cleaned.startsWith('20') && cleaned.length === 12) cleaned = '0' + cleaned.slice(2);
             return cleaned;
         }
 
@@ -437,7 +446,7 @@
                     }
                 }
             } catch (err) {
-                console.log('تعذر جلب السنة الدراسية');
+                console.log('تعذر جلب السنة الدراسية، يتم عرض القيمة الافتراضية.');
             }
         }
 
@@ -495,7 +504,7 @@
 
             const phoneKey = normalizePhone(rawPhone);
             if (phoneKey.length < 7) {
-                alert('يرجى إدخال رقم هاتف صحيح!');
+                showToast('يرجى إدخال رقم هاتف صحيح!', true);
                 return;
             }
 
@@ -504,13 +513,14 @@
 
             try {
                 const checkRes = await fetch(`${DB_URL}/messages/${phoneKey}.json`);
-                const existingData = await checkRes.json();
-
-                if (existingData !== null) {
-                    alert('عذراً! لقد قمت بإرسال معايدة لزينون مسبقاً بهذا الرقم، ولا يُسمح بأكثر من معايدة واحدة.');
-                    btn.disabled = false;
-                    btn.textContent = 'إرسال المعايدة';
-                    return;
+                if (checkRes.ok) {
+                    const existingMsg = await checkRes.json();
+                    if (existingMsg !== null) {
+                        showToast('عذراً! لقد قمت بإرسال معايدة من هذا الرقم مسبقاً، لا يمكن إرسال أكثر من معايدة واحدة 🚫', true);
+                        btn.disabled = false;
+                        btn.textContent = 'إرسال المعايدة';
+                        return;
+                    }
                 }
 
                 const res = await fetch(`${DB_URL}/messages/${phoneKey}.json`, {
@@ -527,22 +537,30 @@
 
                 if (res.ok) {
                     document.getElementById('greeting-form').reset();
-                    showToast();
+                    showToast('سواء كنت بنت او ولد خد بوسه موووواااححححح 💋', false);
                 } else {
-                    alert('حدث خطأ أثناء الإرسال، حاول مرة أخرى.');
+                    showToast('حدث خطأ أثناء الإرسال، تأكد من تفعيل وضع الاختبار في Firebase.', true);
                 }
             } catch (error) {
-                alert('تعذر الاتصال بالخادم، تحقق من اتصالك بالإنترنت.');
+                showToast('تعذر الاتصال بالخادم، تحقق من اتصالك بالإنترنت.', true);
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'إرسال المعايدة';
             }
         });
 
-        function showToast() {
+        let toastTimer;
+        function showToast(text, isError = false) {
             const toast = document.getElementById('toast');
+            toast.textContent = text;
+            if (isError) {
+                toast.classList.add('error');
+            } else {
+                toast.classList.remove('error');
+            }
             toast.classList.add('show');
-            setTimeout(() => {
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toast.classList.remove('show');
             }, 5000);
         }
