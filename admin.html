@@ -94,46 +94,141 @@
             width: auto;
             padding: 6px 14px;
             font-size: 0.85rem;
-            margin-top: 10px;
-        }
-
-        .msg-item {
-            background: #0e051c;
-            border: 1px solid #5a189a;
-            border-radius: 12px;
-            padding: 15px;
             margin-top: 12px;
         }
 
-        .msg-header {
+        /* تصميم الظرف البنفسجي المغلق */
+        .envelope-card {
+            position: relative;
+            background: linear-gradient(145deg, #240046, #3c096c);
+            border: 2px solid #c77dff;
+            border-radius: 14px;
+            padding: 22px 18px;
+            margin-top: 16px;
+            box-shadow: 0 6px 20px rgba(157, 78, 221, 0.35), inset 0 0 15px rgba(224, 170, 255, 0.15);
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .envelope-card.locked {
+            cursor: pointer;
+        }
+
+        .envelope-card.locked:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(199, 125, 255, 0.65);
+        }
+
+        /* مثلث غطاء الظرف العلوي */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 48px;
+            background: linear-gradient(180deg, rgba(199, 125, 255, 0.28), rgba(90, 24, 154, 0.1));
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-bottom: 1px solid rgba(224, 170, 255, 0.4);
+            pointer-events: none;
+        }
+
+        .wax-seal {
+            width: 44px;
+            height: 44px;
+            margin: 10px auto 12px auto;
+            background: radial-gradient(circle, #e0aaff, #7b2cbf);
+            border: 2px solid #fff;
+            border-radius: 50%;
             display: flex;
-            justify-content: space-between;
-            color: var(--purple-neon);
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 0 15px #e0aaff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .envelope-sender {
+            text-align: center;
+            font-size: 1.15rem;
             font-weight: bold;
-            margin-bottom: 8px;
-            border-bottom: 1px solid rgba(199, 125, 255, 0.2);
-            padding-bottom: 6px;
+            color: #fff;
+            text-shadow: 0 0 8px #c77dff;
+            margin-bottom: 4px;
+        }
+
+        .envelope-phone {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #d8b4fe;
+            margin-bottom: 10px;
+        }
+
+        .envelope-status {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #ff9ebb;
+            background: rgba(9, 3, 18, 0.55);
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(255, 158, 187, 0.4);
         }
 
         .msg-body {
             white-space: pre-wrap;
-            line-height: 1.6;
+            line-height: 1.7;
             color: #fff;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
+            background: rgba(11, 4, 22, 0.75);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px dashed #c77dff;
+            margin-top: 12px;
         }
 
         .msg-date {
             font-size: 0.8rem;
-            color: #9d75cb;
+            color: #b583e7;
             margin-top: 8px;
+            text-align: center;
         }
 
         .hidden {
             display: none !important;
         }
+
+        /* إشعار القفل */
+        .lock-toast {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-150%);
+            background: linear-gradient(135deg, #4a001f, #9b111e);
+            border: 2px solid #ff758f;
+            color: #fff;
+            padding: 15px 22px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.6);
+            z-index: 9999;
+            text-align: center;
+            transition: transform 0.4s ease;
+            width: 90%;
+            max-width: 420px;
+        }
+
+        .lock-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
     </style>
 </head>
 <body>
+
+    <div id="lock-toast" class="lock-toast">
+        🔒 هذا الظرف مغلق! لا يمكنك فتح المعايدات إلا في يوم ميلادك (14 فبراير) بالضبط.
+    </div>
 
     <div class="container">
         <h1>لوحة تحكم Zenon</h1>
@@ -153,11 +248,11 @@
 
             <div class="card">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <h3 style="color: var(--purple-neon);">المعايدات الواردة (<span id="msg-count">0</span>)</h3>
+                    <h3 style="color: var(--purple-neon);">أظرف المعايدات (<span id="msg-count">0</span>)</h3>
                     <button onclick="fetchAdminData()" class="btn" style="width: auto; padding: 8px 15px; font-size: 0.9rem;">تحديث</button>
                 </div>
                 <div id="messages-list">
-                    <p style="margin-top: 15px; color: #b583e7;">جاري تحميل المعايدات...</p>
+                    <p style="margin-top: 15px; color: #b583e7;">جاري تحميل الأظرف...</p>
                 </div>
             </div>
         </div>
@@ -165,6 +260,20 @@
 
     <script>
         const DB_URL = 'https://zenon-profile-default-rtdb.firebaseio.com';
+
+        // التحقق هل اليوم هو 14 فبراير (يوم ميلاد زينون)
+        function isBirthdayToday() {
+            const now = new Date();
+            return (now.getMonth() === 1 && now.getDate() === 14);
+        }
+
+        function showLockAlert() {
+            const toast = document.getElementById('lock-toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
 
         function checkLogin() {
             const pass = document.getElementById('admin-pass').value;
@@ -200,24 +309,53 @@
             document.getElementById('msg-count').textContent = keys.length;
 
             if (keys.length === 0) {
-                list.innerHTML = '<p style="margin-top: 15px; color: #b583e7;">لا توجد معايدات حتى الآن.</p>';
+                list.innerHTML = '<p style="margin-top: 15px; color: #b583e7;">لا توجد أظرف معايدة حتى الآن.</p>';
                 return;
             }
 
+            const unlocked = isBirthdayToday();
             list.innerHTML = '';
-            keys.reverse().forEach((key) => {
+
+            // ترتيب الأظرف من الأحدث للأقدم حسب وقت الإرسال
+            keys.sort((a, b) => (messagesObj[b].timestamp || 0) - (messagesObj[a].timestamp || 0)).forEach((key) => {
                 const m = messagesObj[key];
                 const div = document.createElement('div');
-                div.className = 'msg-item';
-                div.innerHTML = `
-                    <div class="msg-header">
-                        <span>👤 ${m.name}</span>
-                        <span dir="ltr">📞 ${m.phone}</span>
-                    </div>
-                    <div class="msg-body">${m.message}</div>
-                    <div class="msg-date">🕒 ${m.date || ''}</div>
-                    <button class="btn btn-danger" onclick="deleteMessage('${key}')">حذف المعايدة</button>
-                `;
+                
+                if (!unlocked) {
+                    // ظرف بنفسجي مغلق لا يظهر محتواه قبل 14 فبراير
+                    div.className = 'envelope-card locked';
+                    div.onclick = function(e) {
+                        if (e.target.tagName !== 'BUTTON') {
+                            showLockAlert();
+                        }
+                    };
+                    div.innerHTML = `
+                        <div class="envelope-flap"></div>
+                        <div class="wax-seal">💌</div>
+                        <div class="envelope-sender">ظرف معايدة من: ${m.name}</div>
+                        <div class="envelope-phone" dir="ltr">📞 ${m.phone}</div>
+                        <div style="text-align: center;">
+                            <span class="envelope-status">🔒 ظرف مغلق — يفتح في 14 فبراير فقط</span>
+                        </div>
+                        <div class="msg-date">🕒 وصل بتاريخ: ${m.date || ''}</div>
+                        <div style="text-align: center;">
+                            <button class="btn btn-danger" onclick="deleteMessage('${key}')">حذف الظرف</button>
+                        </div>
+                    `;
+                } else {
+                    // في يوم 14 فبراير بالضبط: يفتح الظرف وتظهر الرسالة
+                    div.className = 'envelope-card';
+                    div.innerHTML = `
+                        <div class="wax-seal">🎉</div>
+                        <div class="envelope-sender">معايدة مفتوحة من: ${m.name}</div>
+                        <div class="envelope-phone" dir="ltr">📞 ${m.phone}</div>
+                        <div class="msg-body">${m.message}</div>
+                        <div class="msg-date">🕒 ${m.date || ''}</div>
+                        <div style="text-align: center;">
+                            <button class="btn btn-danger" onclick="deleteMessage('${key}')">حذف المعايدة</button>
+                        </div>
+                    `;
+                }
                 list.appendChild(div);
             });
         }
@@ -250,7 +388,7 @@
         }
 
         async function deleteMessage(key) {
-            if (!confirm('هل أنت متأكد من حذف هذه المعايدة؟')) return;
+            if (!confirm('هل أنت متأكد من حذف هذا الظرف؟')) return;
             try {
                 const res = await fetch(`${DB_URL}/messages/${key}.json`, {
                     method: 'DELETE'
