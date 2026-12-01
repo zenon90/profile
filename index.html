@@ -15,6 +15,11 @@
             --text-color: #f3e8ff;
         }
 
+        html {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -31,6 +36,8 @@
             flex-direction: column;
             align-items: center;
             padding: 30px 15px;
+            overflow-x: hidden;
+            overscroll-behavior-y: contain;
         }
 
         .container {
@@ -39,6 +46,7 @@
             display: flex;
             flex-direction: column;
             gap: 18px;
+            will-change: transform;
         }
 
         .header-section {
@@ -80,12 +88,13 @@
             border: 1px solid rgba(199, 125, 255, 0.3);
             border-radius: 16px;
             padding: 18px 22px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(157, 78, 221, 0.1);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+            transform: translateZ(0);
+            transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card:hover {
-            transform: translateY(-2px);
+            transform: translate3d(0, -2px, 0);
             border-color: var(--purple-neon);
             box-shadow: 0 0 15px rgba(199, 125, 255, 0.35);
         }
@@ -130,7 +139,7 @@
             padding: 8px 10px;
             min-width: 52px;
             text-align: center;
-            box-shadow: 0 0 12px rgba(199, 125, 255, 0.4), inset 0 0 8px rgba(157, 78, 221, 0.3);
+            box-shadow: 0 0 12px rgba(199, 125, 255, 0.4);
             text-shadow: 0 0 8px #e0aaff, 0 0 18px #c77dff;
         }
 
@@ -181,7 +190,7 @@
             color: #fff;
             font-size: 1rem;
             outline: none;
-            transition: all 0.3s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .custom-input::placeholder {
@@ -209,7 +218,7 @@
             font-weight: bold;
             cursor: pointer;
             box-shadow: 0 0 15px rgba(157, 78, 221, 0.5);
-            transition: all 0.3s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .submit-btn:hover {
@@ -246,7 +255,7 @@
             box-shadow: 0 0 25px #c77dff;
             z-index: 9999;
             text-align: center;
-            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            transition: transform 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55);
             width: 90%;
             max-width: 420px;
         }
@@ -255,63 +264,39 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* الثقب الأسود النيون الدوار */
+        /* الثقب الأسود البنفسجي الثابت */
         .blackhole-section {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             text-decoration: none;
-            margin-top: 28px;
-            transition: transform 0.3s ease;
+            margin-top: 25px;
+            padding: 10px;
+            transition: transform 0.25s ease;
         }
 
         .blackhole-section:hover {
-            transform: scale(1.06);
+            transform: scale(1.05);
         }
 
         .blackhole-svg {
-            width: 130px;
-            height: 130px;
-            filter: drop-shadow(0 0 12px #b026ff) drop-shadow(0 0 24px #7b2cbf);
-            overflow: visible;
-        }
-
-        .ring-tilt {
-            transform: rotate(-20deg);
-            transform-origin: 100px 100px;
-        }
-
-        .orbit-outer {
-            transform-origin: 100px 100px;
-            animation: spinRing 6s linear infinite;
-        }
-
-        .orbit-inner {
-            transform-origin: 100px 100px;
-            animation: spinRingReverse 4s linear infinite;
-        }
-
-        @keyframes spinRing {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes spinRingReverse {
-            from { transform: rotate(360deg); }
-            to { transform: rotate(0deg); }
+            width: 115px;
+            height: 115px;
+            filter: drop-shadow(0 0 10px #b026ff) drop-shadow(0 0 20px #7b2cbf);
         }
 
         .dev-link-text {
             margin-top: 6px;
             color: #e0aaff;
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: bold;
-            text-shadow: 0 0 8px #c77dff, 0 0 16px #9d4edd;
+            text-shadow: 0 0 8px #b026ff, 0 0 15px #7b2cbf;
             letter-spacing: 0.5px;
         }
 
         footer {
-            margin-top: 18px;
+            margin-top: 15px;
             text-align: center;
             color: #b583e7;
             font-size: 0.95rem;
@@ -412,14 +397,8 @@
 
     <a href="https://zenon90.github.io/web" target="_blank" class="blackhole-section">
         <svg class="blackhole-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <g class="ring-tilt">
-                <g class="orbit-outer">
-                    <ellipse cx="100" cy="100" rx="85" ry="26" fill="none" stroke="#e08aff" stroke-width="3" stroke-dasharray="180 35 60 25" stroke-linecap="round" />
-                </g>
-                <g class="orbit-inner">
-                    <ellipse cx="100" cy="100" rx="70" ry="20" fill="none" stroke="#b026ff" stroke-width="2.5" stroke-dasharray="120 30 50 20" stroke-linecap="round" />
-                </g>
-            </g>
+            <ellipse cx="100" cy="100" rx="85" ry="26" fill="none" stroke="#e08aff" stroke-width="3" transform="rotate(-20 100 100)" />
+            <ellipse cx="100" cy="100" rx="70" ry="20" fill="none" stroke="#b026ff" stroke-width="2" transform="rotate(-20 100 100)" />
             <circle cx="100" cy="100" r="36" fill="#000000" stroke="#d46bff" stroke-width="2.5" />
         </svg>
         <span class="dev-link-text">زيارة موقع المطور</span>
@@ -432,19 +411,22 @@
     <script>
         const DB_URL = 'https://zenon-profile-default-rtdb.firebaseio.com';
 
-        // توحيد صيغة رقم الهاتف لمنع التكرار بأي طريقة كتابة
-        function normalizePhone(rawPhone) {
-            const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
-            const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
-            let cleaned = rawPhone.replace(/[٠-٩]/g, d => arabicDigits.indexOf(d))
-                                  .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
-                                  .replace(/\D/g, '');
-            if (cleaned.startsWith('0020')) cleaned = '0' + cleaned.slice(4);
-            else if (cleaned.startsWith('20') && cleaned.length === 12) cleaned = '0' + cleaned.slice(2);
+        function normalizePhone(phoneStr) {
+            const arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+            const persianNums = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+            let cleaned = phoneStr;
+            for (let i = 0; i < 10; i++) {
+                cleaned = cleaned.replace(new RegExp(arabicNums[i], 'g'), i)
+                                 .replace(new RegExp(persianNums[i], 'g'), i);
+            }
+            cleaned = cleaned.replace(/[^0-9]/g, '');
+            if (cleaned.startsWith('00')) cleaned = cleaned.slice(2);
+            if (cleaned.length > 9) {
+                return cleaned.slice(-9);
+            }
             return cleaned;
         }
 
-        // جلب السنة الدراسية من Firebase
         async function loadSiteData() {
             try {
                 const res = await fetch(`${DB_URL}/grade.json`);
@@ -455,15 +437,14 @@
                     }
                 }
             } catch (err) {
-                console.log('تعذر جلب السنة الدراسية، يتم عرض القيمة الافتراضية.');
+                console.log('تعذر جلب السنة الدراسية');
             }
         }
 
-        // حساب العمر والعداد التنازلي
         function updateAgeAndCountdown() {
             const now = new Date();
             const birthYear = 2010;
-            const birthMonth = 1; // فبراير
+            const birthMonth = 1;
             const birthDay = 14;
 
             let nextBirthday = new Date(now.getFullYear(), birthMonth, birthDay, 0, 0, 0);
@@ -505,7 +486,6 @@
             document.getElementById('c-seconds').textContent = pad(seconds);
         }
 
-        // إرسال المعايدة إلى Firebase مع التحقق من عدم التكرار برقم الهاتف
         document.getElementById('greeting-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('send-btn');
@@ -523,19 +503,16 @@
             btn.textContent = 'جاري التحقق والإرسال...';
 
             try {
-                // 1. التحقق مما إذا كان هذا الرقم أرسل معايدة مسبقاً
                 const checkRes = await fetch(`${DB_URL}/messages/${phoneKey}.json`);
-                if (checkRes.ok) {
-                    const existing = await checkRes.json();
-                    if (existing !== null) {
-                        alert('عذراً! لقد قمت بإرسال معايدة مسبقاً بهذا الرقم، لا يُسمح بأكثر من معايدة واحدة.');
-                        btn.disabled = false;
-                        btn.textContent = 'إرسال المعايدة';
-                        return;
-                    }
+                const existingData = await checkRes.json();
+
+                if (existingData !== null) {
+                    alert('عذراً! لقد قمت بإرسال معايدة لزينون مسبقاً بهذا الرقم، ولا يُسمح بأكثر من معايدة واحدة.');
+                    btn.disabled = false;
+                    btn.textContent = 'إرسال المعايدة';
+                    return;
                 }
 
-                // 2. حفظ المعايدة باستخدام رقم الهاتف الموحد كمفتاح
                 const res = await fetch(`${DB_URL}/messages/${phoneKey}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
@@ -552,7 +529,7 @@
                     document.getElementById('greeting-form').reset();
                     showToast();
                 } else {
-                    alert('حدث خطأ أثناء الإرسال، تأكد من تفعيل وضع الاختبار في Firebase.');
+                    alert('حدث خطأ أثناء الإرسال، حاول مرة أخرى.');
                 }
             } catch (error) {
                 alert('تعذر الاتصال بالخادم، تحقق من اتصالك بالإنترنت.');
